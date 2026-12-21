@@ -28,9 +28,9 @@ pip install requests
 
 ### TBA API Key
 
-Replace the placeholder in the script with your The Blue Alliance API key:
-```python
-key = "<YOUR TBA API KEY HERE>"
+The script reads `TBA_AUTH_KEY` from the environment or, if it is not set, from the `.env` file at the repository root:
+```bash
+cp .env.example .env   # then put your key in .env
 ```
 
 Get your API key at: https://www.thebluealliance.com/account

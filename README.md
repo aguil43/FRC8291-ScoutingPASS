@@ -2,6 +2,25 @@
 
 Este repositorio es el fork del equipo FRC 8291 **Golden Yellow Experience**, basado en [ScoutingPASS](https://github.com/PWNAGERobotics/ScoutingPASS) del equipo FRC 2451 **PWNAGE**. Se distribuye bajo la licencia [GPL-3.0](LICENSE).
 
+### Llave de The Blue Alliance
+
+La llave no se guarda en el repositorio. `tools/generate_env.py` la copia a `resources/js/env.js` (ignorado por git).
+
+**En local:**
+
+```bash
+cp .env.example .env              # y escribe tu llave en TBA_AUTH_KEY=
+python3 tools/generate_env.py
+python3 -m http.server            # abre http://localhost:8000
+```
+
+**En GitHub Pages:**
+
+1. Agrega el secreto de repositorio `TBA_AUTH_KEY` (Settings → Secrets and variables → Actions).
+2. En Settings → Pages → Source elige **GitHub Actions**.
+
+**Nota:** la llave queda visible en el `env.js` del sitio publicado (es inevitable en un sitio estático; las llaves de lectura de TBA solo leen datos públicos). El objetivo es mantenerla fuera del repositorio y del historial de git.
+
 ---
 
 <div id="top"></div>

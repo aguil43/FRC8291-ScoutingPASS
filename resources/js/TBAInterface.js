@@ -1,7 +1,11 @@
 // TBAInterface functions to pull data from TheBlueAlliance.com
 var teams = null;
 var schedule = null;
-var authKey = "uTHeEfPigDp9huQCpLNkWK7FBQIb01Qrzvt4MAjh9z2WQDkrsvNE77ch6bOPvPb6";
+// La llave viene de resources/js/env.js (generado con tools/generate_env.py)
+var authKey = (window.SCOUTING_ENV && window.SCOUTING_ENV.TBA_AUTH_KEY) || "";
+if (!authKey) {
+	console.warn("TBA_AUTH_KEY is empty: no data will be loaded from The Blue Alliance.");
+}
 /**
  * Get list of teams in event
  *

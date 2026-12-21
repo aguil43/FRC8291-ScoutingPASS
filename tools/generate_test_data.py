@@ -6,6 +6,7 @@ import random
 import csv
 from pprint import pprint
 import argparse
+from generate_env import load_tba_key
 
 # Set to True for verbose console output during execution
 DEFAULT_EVENT = "2025mndu"
@@ -37,7 +38,10 @@ def get_field_list(config):
 
 def get_event_schedule(event):
     """Fetches match schedule from TBA API using f-strings for URL construction."""
-    key = "<YOUR TBA API KEY HERE>"
+    key = load_tba_key()
+    if not key:
+        print("Error: TBA_AUTH_KEY is not set. Add it to the .env file at the repo root or export it.")
+        sys.exit(-1)
     url = f"https://www.thebluealliance.com/api/v3/event/{event}/matches/simple"
     try:
         resp = requests.get(url, headers={"X-TBA-Auth-Key": key})
