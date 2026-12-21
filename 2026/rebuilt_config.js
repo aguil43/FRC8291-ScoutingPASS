@@ -1,7 +1,7 @@
 var config_data = `
 {
   "dataFormat": "tsv",
-  "title": "Scouting PASS 2026",
+  "title": "8291 Scouting 2026",
   "page_title": "REBUILT",
   "checkboxAs": "10",
   "prematch": [

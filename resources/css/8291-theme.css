@@ -1,0 +1,242 @@
+/* Tema del equipo 8291 - Golden Yellow Experience.
+ * Se carga despues de scoutingPASS.css y solo sobreescribe estilos, para no
+ * tocar los archivos de upstream (PWNAGE ScoutingPASS).
+ */
+
+:root {
+    --gye-black: #0B0B0B;
+    --gye-surface: #1A1A1A;
+    --gye-surface-alt: #121212;
+    --gye-surface-high: #262626;
+    --gye-yellow: #FFD100;
+    --gye-gold: #C9A227;
+    --gye-white: #FFFFFF;
+    --gye-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+    color: var(--gye-white);
+    background-color: var(--gye-black);
+}
+
+/* ---------- Paneles ---------- */
+
+/* !important: index.html y pit.html definen el fondo de cada panel en linea */
+#prematch   { background-color: var(--gye-black) !important; }
+#auton      { background-color: var(--gye-surface-alt) !important; }
+#teleop     { background-color: var(--gye-black) !important; }
+#endgame    { background-color: var(--gye-surface-alt) !important; }
+#post-match { background-color: var(--gye-black) !important; }
+/* El panel QR se queda blanco para que el codigo se escanee bien */
+#qr-code.main-panel { background-color: var(--gye-white) !important; }
+
+.main-panel {
+    color: var(--gye-white);
+    color-scheme: dark;
+    font-family: var(--gye-font) !important;
+}
+
+#prematch   { border-top: 8px solid var(--gye-yellow); }
+#auton      { border-top: 8px solid var(--gye-gold); }
+#teleop     { border-top: 8px solid var(--gye-yellow); }
+#endgame    { border-top: 8px solid var(--gye-gold); }
+#post-match { border-top: 8px double var(--gye-yellow); }
+
+#qr-code {
+    color: var(--gye-black);
+    color-scheme: light;
+    border-top: 8px solid var(--gye-gold);
+}
+
+.main-panel a {
+    color: var(--gye-yellow);
+}
+
+/* ---------- Marca del equipo ---------- */
+
+.team-brand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 2px 8px;
+    padding: 6px 8px;
+    background-color: var(--gye-black);
+    font-family: var(--gye-font);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.team-brand .team-number {
+    color: var(--gye-yellow);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.team-brand .team-name {
+    color: var(--gye-gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ---------- Titulos ---------- */
+
+h1, h2,
+h1 .odd, h1 .even {
+    font-family: var(--gye-font);
+}
+
+h1 {
+    font-weight: 800;
+    border-style: solid;
+    border-color: var(--gye-gold);
+}
+
+h2 {
+    font-weight: 700;
+    color: var(--gye-yellow);
+}
+
+#prematchHeader1, #autonHeader1, #teleopHeader1, #endgameHeader1, #postmatchHeader,
+h1 .odd, h1 .even {
+    color: var(--gye-white);
+}
+
+#prematchHeader1, #autonHeader1, #teleopHeader1, #endgameHeader1, #postmatchHeader {
+    border-color: var(--gye-gold);
+    border-width: 2px;
+}
+
+#prematchHeader2, #teleopHeader2, #post-match h2 {
+    color: var(--gye-yellow);
+}
+
+#autonHeader2, #endgameHeader2 {
+    color: var(--gye-gold);
+}
+
+#qrHeader1 {
+    color: var(--gye-black);
+    border-color: var(--gye-gold);
+}
+
+#qrHeader2 {
+    color: var(--gye-black);
+    border-bottom: 3px solid var(--gye-gold);
+}
+
+/* ---------- Tablas ---------- */
+
+#prematch_table, #auton_table, #teleop_table, #endgame_table, #postmatch_table {
+    font-family: var(--gye-font) !important;
+    color: var(--gye-white);
+    border-color: var(--gye-gold);
+    border-width: 2px;
+    background-color: var(--gye-surface);
+}
+
+#page2, #page4 {
+    color: var(--gye-white);
+}
+
+#teamname-label {
+    color: var(--gye-gold);
+    font-weight: 700;
+}
+
+/* ---------- Botones ---------- */
+
+/* El id en el selector gana a las reglas por id de scoutingPASS.css */
+#main-panel-holder input[type="button"],
+#main-panel-holder button {
+    font-family: var(--gye-font);
+    font-weight: 700;
+    color: var(--gye-black);
+    background-color: var(--gye-yellow);
+    border: 2px solid var(--gye-gold);
+    border-radius: 6px;
+    min-width: 32px;
+    padding: 6px;
+    cursor: pointer;
+}
+
+/* Navegacion, acciones del panel QR y botones de imagen: mas grandes */
+#main-panel-holder .match-label input[type="button"],
+#main-panel-holder input.undoButton,
+#main-panel-holder input.flipButton,
+#main-panel-holder button.clearForm,
+#main-panel-holder button.submitForm {
+    padding: 10px;
+}
+
+/* "Prev" en estilo secundario para distinguirlo de "Next" */
+#main-panel-holder input[type="button"][id^="prevButton"] {
+    color: var(--gye-yellow);
+    background-color: var(--gye-black);
+}
+
+#main-panel-holder input[type="button"]:active,
+#main-panel-holder button:active {
+    background-color: var(--gye-gold);
+    color: var(--gye-black);
+}
+
+#main-panel-holder input:focus-visible,
+#main-panel-holder button:focus-visible {
+    outline: 3px solid var(--gye-gold);
+    outline-offset: 2px;
+}
+
+/* ---------- Campos de captura ---------- */
+
+input {
+    font-family: var(--gye-font);
+}
+
+#main-panel-holder input[type="text"],
+#main-panel-holder input[type="number"] {
+    color: var(--gye-black);
+    background-color: var(--gye-white);
+    border: 2px solid var(--gye-gold);
+    border-radius: 4px;
+    color-scheme: light;
+}
+
+/* Contadores y cronometros: se muestran sobre el fondo del panel */
+#main-panel-holder input.counter,
+#main-panel-holder input.timer,
+#main-panel-holder input.cycle {
+    color: var(--gye-yellow) !important;
+    background-color: transparent !important;
+    -webkit-text-fill-color: var(--gye-yellow);
+    border: none !important;
+    font-weight: 800;
+    opacity: 1;
+}
+
+#main-panel-holder input[type="radio"],
+#main-panel-holder input[type="checkbox"] {
+    accent-color: var(--gye-yellow);
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+.field-image-src {
+    border-color: var(--gye-gold);
+}
+
+/* ---------- Panel QR ---------- */
+
+#qr-table {
+    color: var(--gye-black);
+    background-color: var(--gye-white);
+    border-color: var(--gye-gold);
+}
+
+#qr-info, #data {
+    color: var(--gye-black);
+}

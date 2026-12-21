@@ -1,3 +1,9 @@
+# 8291 Golden Yellow Experience - Scouting PASS
+
+Este repositorio es el fork del equipo FRC 8291 **Golden Yellow Experience**, basado en [ScoutingPASS](https://github.com/PWNAGERobotics/ScoutingPASS) del equipo FRC 2451 **PWNAGE**. Se distribuye bajo la licencia [GPL-3.0](LICENSE).
+
+---
+
 <div id="top"></div>
 
 # Scouting P.A.S.S.
