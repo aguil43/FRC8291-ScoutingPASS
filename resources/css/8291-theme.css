@@ -254,3 +254,105 @@ input {
 #event-status .event-status-ok      { color: #5EE27A; }
 #event-status .event-status-warn    { color: var(--gye-yellow); }
 #event-status .event-status-error   { color: #FF6B6B; }
+
+/* ---------- Historial local (8291-storage.js) ---------- */
+
+/* El panel QR es blanco: texto negro y botones amarillos/dorados */
+#gye-history {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 12px 32px;
+    color: var(--gye-black);
+    border-top: 3px solid var(--gye-gold);
+    font-family: var(--gye-font);
+    text-align: center;
+}
+
+#gye-history h3 {
+    margin: 0 0 10px;
+}
+
+#gye-history a {
+    color: var(--gye-black);
+    font-weight: 700;
+}
+
+.gye-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.gye-feedback {
+    min-height: 1.2em;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.gye-records {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.gye-records li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gye-gold);
+}
+
+.gye-record-label {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.gye-record-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* Modal fuera de #main-panel-holder: necesita sus propios estilos de boton */
+.gye-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    overflow: auto;
+    background-color: var(--gye-white);
+    color: var(--gye-black);
+    font-family: var(--gye-font);
+    text-align: center;
+}
+
+.gye-modal-box {
+    margin: auto;
+    padding: 12px;
+}
+
+.gye-modal-title {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.gye-modal-qr canvas,
+.gye-modal-qr img {
+    max-width: 92vw;
+    max-height: 70vh;
+    height: auto;
+}
+
+.gye-modal button {
+    margin-top: 12px;
+    padding: 12px 32px;
+    font: 700 16px var(--gye-font);
+    color: var(--gye-black);
+    background-color: var(--gye-yellow);
+    border: 2px solid var(--gye-gold);
+    border-radius: 6px;
+}
