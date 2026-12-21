@@ -1476,7 +1476,7 @@ window.onload = function () {
     if (ece != null) {
       ec = ece.value;
     }
-    if (ec != null) {
+    if (ec) {
       getTeams(ec);
       getSchedule(ec);
     }

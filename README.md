@@ -21,6 +21,10 @@ python3 -m http.server            # abre http://localhost:8000
 
 **Nota:** la llave queda visible en el `env.js` del sitio publicado (es inevitable en un sitio estático; las llaves de lectura de TBA solo leen datos públicos). El objetivo es mantenerla fuera del repositorio y del historial de git.
 
+### Evento
+
+El código del evento (año + código de The Blue Alliance, ej. `2026mxmo`) se escribe a mano en el campo **Event** al capturar; el dispositivo lo recuerda y al cambiarlo se vuelven a cargar equipos y partidos.
+
 ---
 
 <div id="top"></div>

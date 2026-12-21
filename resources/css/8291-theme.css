@@ -240,3 +240,17 @@ input {
 #qr-info, #data {
     color: var(--gye-black);
 }
+
+/* ---------- Estado del evento (8291-event.js) ---------- */
+
+#event-status {
+    font-size: 12px;
+    letter-spacing: 0;
+    text-align: left;
+    margin-top: 4px;
+}
+
+#event-status .event-status-loading { color: var(--gye-white); }
+#event-status .event-status-ok      { color: #5EE27A; }
+#event-status .event-status-warn    { color: var(--gye-yellow); }
+#event-status .event-status-error   { color: #FF6B6B; }
