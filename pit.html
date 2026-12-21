@@ -2,7 +2,7 @@
 <html>
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, maximum-scale=1.0">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, maximum-scale=1.0, viewport-fit=cover">
 		<title>8291 Scouting PASS</title>
 		<meta name="theme-color" content="#0B0B0B">
 		<link rel="shortcut icon" href="favicon.ico">
@@ -15,6 +15,7 @@
 		<script src="2026/rebuilt_pit_scouting.js"></script>
 		<script src="resources/js/8291-export.js"></script>
 		<script src="resources/js/8291-storage.js"></script>
+		<script src="resources/js/8291-ui.js"></script>
 		<link rel="stylesheet" href="resources/css/scoutingPASS.css">
 		<link rel="stylesheet" href="resources/css/8291-theme.css">
 	</head>
@@ -26,18 +27,18 @@
 					<div class="team-brand"><span class="team-number">8291</span><span class="team-name">Golden Yellow Experience</span></div>
 					<h1 id="prematchHeader1" class="page_title">Scouting PASS</h1>
 					<h2 id="prematchHeader2">Pit Scouting</h2>
-					<p class="match-label"><input type="button" value="Next" id="nextButton1" onclick="swipePage(1)"></p>
+					<p class="match-label"><input type="button" value="Siguiente" id="nextButton1" onclick="swipePage(1)"></p>
 					<table id="prematch_table" style="font: Roboto">
 					<!-- ###PRE-MATCH-COMPONENTS###-->
 					</table>
-					<p class="match-label"><input type="button" value="Next" id="nextButton2" onclick="swipePage(1)"></p>
+					<p class="match-label"><input type="button" value="Siguiente" id="nextButton2" onclick="swipePage(1)"></p>
 				</div>
 
 				<div id="qr-code" class="main-panel" style="background-color: white;">
 					<div class="team-brand"><span class="team-number">8291</span><span class="team-name">Golden Yellow Experience</span></div>
 					<h1 id="qrHeader1" class="page_title">Scouting PASS</h1>
-					<h2 id="qrHeader2">Generate QR Code</h2>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton9" onclick="swipePage(-1)"></p>
+					<h2 id="qrHeader2">C&oacute;digo QR</h2>
+					<p class="match-label"><input type="button" value="Anterior" id="prevButton9" onclick="swipePage(-1)"></p>
 					<p id="qr-info"><span id="display_qr-info" style="border: none; text-align: center;"></span></p>
 					<table id="qr-table"><tr><td width="5%">&nbsp;</td><td width="90%">
 						<div id="qrcode" style="text-align:center">
@@ -54,12 +55,12 @@
 				</td><td width="5%">&nbsp;</td></tr>
 			</table>
 					<p></p>
-					<p class="match-label"><input type="button" value="Display Data" id="displayButton" onclick="displayData()"><input type="button" value="Copy Data" id="copyButton" onclick="copyData()"></p>
+					<p class="match-label"><input type="button" value="Mostrar datos" id="displayButton" onclick="displayData()"><input type="button" value="Copiar datos" id="copyButton" onclick="copyData()"></p>
 					<div id="submitButton">
 						<button id="submit" type="submit" class="submitForm">Send to Google Sheets</button>
 					</div>
 					<div id="clearButton">
-						<button type="button" class="clearForm" onclick="clearForm()">Clear Form</button>
+						<button type="button" class="clearForm" onclick="clearForm()">Nuevo equipo</button>
 					</div>
 					<br>
 				</div>

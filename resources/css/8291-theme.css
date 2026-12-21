@@ -1,315 +1,742 @@
 /* Tema del equipo 8291 - Golden Yellow Experience.
  * Se carga despues de scoutingPASS.css y solo sobreescribe estilos, para no
  * tocar los archivos de upstream (PWNAGE ScoutingPASS).
+ * Las clases .gye-row-*, .gye-chip y .gye-progress las agrega 8291-ui.js.
  */
 
 :root {
-    --gye-black: #0B0B0B;
-    --gye-surface: #1A1A1A;
-    --gye-surface-alt: #121212;
-    --gye-surface-high: #262626;
-    --gye-yellow: #FFD100;
-    --gye-gold: #C9A227;
-    --gye-white: #FFFFFF;
-    --gye-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", Arial, sans-serif;
+    --bg: #0B0B0B;
+    --surface: #151515;
+    --field: #202020;
+    --line: #262626;
+    --line-strong: #3A3A3A;
+    --text: #F5F5F5;
+    --muted: #A3A3A3;
+    --yellow: #FFD100;
+    --gold: #C9A227;
+    --ok: #5EE27A;
+    --error: #FF6B6B;
+    --radius: 12px;
+    --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 html, body {
-    color: var(--gye-white);
-    background-color: var(--gye-black);
-}
-
-/* ---------- Paneles ---------- */
-
-/* !important: index.html y pit.html definen el fondo de cada panel en linea */
-#prematch   { background-color: var(--gye-black) !important; }
-#auton      { background-color: var(--gye-surface-alt) !important; }
-#teleop     { background-color: var(--gye-black) !important; }
-#endgame    { background-color: var(--gye-surface-alt) !important; }
-#post-match { background-color: var(--gye-black) !important; }
-/* El panel QR se queda blanco para que el codigo se escanee bien */
-#qr-code.main-panel { background-color: var(--gye-white) !important; }
-
-.main-panel {
-    color: var(--gye-white);
+    height: auto;
+    min-height: 100%;
+    color: var(--text);
+    background-color: var(--bg);
     color-scheme: dark;
-    font-family: var(--gye-font) !important;
+    font-family: var(--font);
+    -webkit-text-size-adjust: 100%;
 }
 
-#prematch   { border-top: 8px solid var(--gye-yellow); }
-#auton      { border-top: 8px solid var(--gye-gold); }
-#teleop     { border-top: 8px solid var(--gye-yellow); }
-#endgame    { border-top: 8px solid var(--gye-gold); }
-#post-match { border-top: 8px double var(--gye-yellow); }
-
-#qr-code {
-    color: var(--gye-black);
-    color-scheme: light;
-    border-top: 8px solid var(--gye-gold);
-}
-
-.main-panel a {
-    color: var(--gye-yellow);
-}
-
-/* ---------- Marca del equipo ---------- */
-
-.team-brand {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: 2px 8px;
-    padding: 6px 8px;
-    background-color: var(--gye-black);
-    font-family: var(--gye-font);
-    line-height: 1.2;
-    text-align: center;
-}
-
-.team-brand .team-number {
-    color: var(--gye-yellow);
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.team-brand .team-name {
-    color: var(--gye-gold);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-/* ---------- Titulos ---------- */
-
-h1, h2,
-h1 .odd, h1 .even {
-    font-family: var(--gye-font);
-}
-
-h1 {
-    font-weight: 800;
-    border-style: solid;
-    border-color: var(--gye-gold);
-}
-
-h2 {
-    font-weight: 700;
-    color: var(--gye-yellow);
-}
-
-#prematchHeader1, #autonHeader1, #teleopHeader1, #endgameHeader1, #postmatchHeader,
-h1 .odd, h1 .even {
-    color: var(--gye-white);
-}
-
-#prematchHeader1, #autonHeader1, #teleopHeader1, #endgameHeader1, #postmatchHeader {
-    border-color: var(--gye-gold);
-    border-width: 2px;
-}
-
-#prematchHeader2, #teleopHeader2, #post-match h2 {
-    color: var(--gye-yellow);
-}
-
-#autonHeader2, #endgameHeader2 {
-    color: var(--gye-gold);
-}
-
-#qrHeader1 {
-    color: var(--gye-black);
-    border-color: var(--gye-gold);
-}
-
-#qrHeader2 {
-    color: var(--gye-black);
-    border-bottom: 3px solid var(--gye-gold);
-}
-
-/* ---------- Tablas ---------- */
-
-#prematch_table, #auton_table, #teleop_table, #endgame_table, #postmatch_table {
-    font-family: var(--gye-font) !important;
-    color: var(--gye-white);
-    border-color: var(--gye-gold);
-    border-width: 2px;
-    background-color: var(--gye-surface);
-}
-
-#page2, #page4 {
-    color: var(--gye-white);
-}
-
-#teamname-label {
-    color: var(--gye-gold);
-    font-weight: 700;
+a {
+    color: var(--yellow);
 }
 
 /* ---------- Botones ---------- */
 
 /* El id en el selector gana a las reglas por id de scoutingPASS.css */
 #main-panel-holder input[type="button"],
-#main-panel-holder button {
-    font-family: var(--gye-font);
-    font-weight: 700;
-    color: var(--gye-black);
-    background-color: var(--gye-yellow);
-    border: 2px solid var(--gye-gold);
-    border-radius: 6px;
-    min-width: 32px;
-    padding: 6px;
+#main-panel-holder button,
+.gye-scanner button,
+.gye-modal button {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 14px;
+    font: 600 15px/1.2 var(--font);
+    color: var(--text);
+    background-color: var(--field);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
     cursor: pointer;
-}
-
-/* Navegacion, acciones del panel QR y botones de imagen: mas grandes */
-#main-panel-holder .match-label input[type="button"],
-#main-panel-holder input.undoButton,
-#main-panel-holder input.flipButton,
-#main-panel-holder button.clearForm,
-#main-panel-holder button.submitForm {
-    padding: 10px;
-}
-
-/* "Prev" en estilo secundario para distinguirlo de "Next" */
-#main-panel-holder input[type="button"][id^="prevButton"] {
-    color: var(--gye-yellow);
-    background-color: var(--gye-black);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms, border-color 150ms, transform 150ms;
 }
 
 #main-panel-holder input[type="button"]:active,
-#main-panel-holder button:active {
-    background-color: var(--gye-gold);
-    color: var(--gye-black);
+#main-panel-holder button:active,
+.gye-scanner button:active,
+.gye-modal button:active {
+    transform: scale(0.97);
+    border-color: var(--yellow);
 }
 
-#main-panel-holder input:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+#main-panel-holder input[type="button"]:focus-visible,
 #main-panel-holder button:focus-visible {
-    outline: 3px solid var(--gye-gold);
+    outline: 2px solid var(--yellow);
     outline-offset: 2px;
 }
 
-/* ---------- Campos de captura ---------- */
+/* ---------- Paneles ---------- */
 
-input {
-    font-family: var(--gye-font);
+#main-panel-holder .main-panel {
+    position: static;
+    flex-direction: column;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 0 16px;
+    color: var(--text);
+    /* !important: index.html y pit.html definen el fondo en linea */
+    background-color: var(--bg) !important;
+    font-family: var(--font) !important;
+    text-align: left;
 }
 
-#main-panel-holder input[type="text"],
-#main-panel-holder input[type="number"] {
-    color: var(--gye-black);
-    background-color: var(--gye-white);
-    border: 2px solid var(--gye-gold);
-    border-radius: 4px;
-    color-scheme: light;
+/* swipePage() alterna display entre "none" y "table" en linea */
+#main-panel-holder #prematch {
+    display: flex;
 }
 
-/* Contadores y cronometros: se muestran sobre el fondo del panel */
-#main-panel-holder input.counter,
-#main-panel-holder input.timer,
-#main-panel-holder input.cycle {
-    color: var(--gye-yellow) !important;
-    background-color: transparent !important;
-    -webkit-text-fill-color: var(--gye-yellow);
-    border: none !important;
+#main-panel-holder .main-panel[style*="display: table"] {
+    display: flex !important;
+}
+
+/* ---------- Encabezado ---------- */
+
+.team-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 0 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.team-brand .team-number {
+    color: var(--yellow);
     font-weight: 800;
+}
+
+.team-brand .team-name {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.team-brand .team-name::before {
+    content: "\00B7";
+    margin-right: 6px;
+}
+
+#main-panel-holder h1.page_title {
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+    font: 600 12px/1.3 var(--font);
+    letter-spacing: 1.5px;
+    text-align: left;
+}
+
+#main-panel-holder h2 {
+    margin: 2px 0 0;
+    color: var(--text);
+    font: 700 28px/1.2 var(--font);
+    text-align: left;
+}
+
+.gye-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 16px;
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.gye-progress-track {
+    flex: 1;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--line);
+}
+
+.gye-progress-fill {
+    display: block;
+    height: 100%;
+    background-color: var(--yellow);
+}
+
+/* ---------- Navegacion ---------- */
+
+/* Solo se muestra el juego inferior de botones (el que va despues de la tabla) */
+#main-panel-holder .match-label {
+    display: none;
+}
+
+#main-panel-holder .main-panel > table ~ .match-label {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+}
+
+#main-panel-holder .main-panel:not(#qr-code) > table ~ .match-label,
+#main-panel-holder #qr-code > .gye-back {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    margin: auto -16px 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background-color: var(--bg);
+    border-top: 1px solid var(--line);
+}
+
+#main-panel-holder .match-label input[type="button"] {
+    flex: 1;
+    min-height: 52px;
+    font-size: 17px;
+}
+
+#main-panel-holder .match-label input[type="button"][id^="nextButton"] {
+    flex: 2;
+    color: var(--bg);
+    background-color: var(--yellow);
+    border-color: var(--yellow);
+}
+
+/* ---------- Formulario: tarjeta con una fila por campo ---------- */
+
+#main-panel-holder #prematch_table,
+#main-panel-holder #auton_table,
+#main-panel-holder #teleop_table,
+#main-panel-holder #endgame_table,
+#main-panel-holder #postmatch_table {
+    display: block;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 0 12px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font: 15px/1.35 var(--font) !important;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+#main-panel-holder .main-panel > table > tbody,
+#main-panel-holder .main-panel > table > tbody > tr,
+#main-panel-holder .main-panel > table > tbody > tr > td {
+    display: block;
+}
+
+#main-panel-holder .main-panel:not(#qr-code) td {
+    width: auto !important;
+    padding: 0;
+    text-align: left !important;
+}
+
+/* Las filas ocultas usan style="display:none" en linea y siguen ocultas */
+#main-panel-holder .main-panel tr {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+#main-panel-holder .main-panel tr:first-child {
+    border-top: 0;
+}
+
+#main-panel-holder .main-panel tr.gye-row-heading {
+    padding-bottom: 8px;
+}
+
+#main-panel-holder .main-panel tr.gye-row-joined {
+    padding-top: 0;
+    border-top: 0;
+}
+
+#main-panel-holder td.title,
+#main-panel-holder td.title div > div:first-child {
+    font-weight: 600;
+}
+
+#main-panel-holder .gye-row-field > td.title,
+#main-panel-holder .gye-row-radio > td.title,
+#main-panel-holder .gye-row-counter > td.title:not(:last-child) {
+    margin-bottom: 8px;
+}
+
+#main-panel-holder .gye-required > td.title::after {
+    content: " *";
+    color: var(--yellow);
+}
+
+#main-panel-holder #teamname-label {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#main-panel-holder tr.gye-row-team:has(#teamname-label:empty) {
+    display: none;
+}
+
+/* ---------- Campos de texto y numero ---------- */
+
+#main-panel-holder input[type="text"]:not(.counter):not(.timer):not(.cycle),
+#main-panel-holder input[type="number"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    color: var(--text);
+    background-color: var(--field);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font: 500 16px var(--font);
+    transition: border-color 150ms;
+}
+
+#main-panel-holder input[type="text"]:not(.counter):focus,
+#main-panel-holder input[type="number"]:focus {
+    border-color: var(--yellow);
+    outline: 2px solid var(--yellow);
+    outline-offset: 0;
+}
+
+/* ---------- Opciones (radios como chips) ---------- */
+
+#main-panel-holder .gye-row-radio > td.field {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#main-panel-holder .gye-chip-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gye-chip {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    background-color: var(--field);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.gye-chip-input:checked + .gye-chip {
+    color: var(--bg);
+    background-color: var(--yellow);
+    border-color: var(--yellow);
+    font-weight: 700;
+}
+
+.gye-chip-input:focus-visible + .gye-chip {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+/* Robot: rojos a la izquierda, azules a la derecha */
+#prematch .gye-row-radio[data-code="r"] > td.field {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+#prematch .gye-row-radio[data-code="r"] .gye-chip::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    background-color: #D7263D;
+}
+
+#prematch .gye-row-radio[data-code="r"] .gye-chip[for^="input_r_b"]::before {
+    background-color: #1F6FEB;
+}
+
+/* Escala numerica (velocidad 1-5) */
+#post-match .gye-row-radio[data-code="sr"] > td.field {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+#post-match .gye-row-radio[data-code="sr"] .gye-chip {
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 2px;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+/* ---------- Si/No (interruptores) ---------- */
+
+#main-panel-holder .main-panel tr.gye-row-bool {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    cursor: pointer;
+}
+
+#main-panel-holder .gye-row-bool > td.title {
+    flex: 1;
+}
+
+/* Oculta el texto "(checked = Yes)" */
+#main-panel-holder .gye-row-bool > td.field {
+    flex: none;
+    font-size: 0;
+}
+
+#main-panel-holder input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    position: relative;
+    width: 52px;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#main-panel-holder input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 52px;
+    height: 30px;
+    border-radius: 15px;
+    background-color: var(--line-strong);
+    transition: background-color 150ms;
+}
+
+#main-panel-holder input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--text);
+    transition: transform 150ms, background-color 150ms;
+}
+
+#main-panel-holder input[type="checkbox"]:checked::before {
+    background-color: var(--yellow);
+}
+
+#main-panel-holder input[type="checkbox"]:checked::after {
+    background-color: var(--bg);
+    transform: translateX(22px);
+}
+
+/* ---------- Contadores ---------- */
+
+/* scoutingPASS.js pone estilos en linea, de ahi los !important */
+#main-panel-holder .gye-row-counter td.title {
+    text-align: left !important;
+}
+
+#main-panel-holder .gye-row-counter td > div {
+    align-items: stretch !important;
+}
+
+#main-panel-holder .gye-counter {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px !important;
+    width: 100%;
+}
+
+#main-panel-holder .gye-counter input[type="button"] {
+    min-width: 0;
+    padding: 4px;
+}
+
+#main-panel-holder .gye-counter input[id^="minus_"],
+#main-panel-holder .gye-counter input[id^="plus_"] {
+    grid-row: 1;
+    min-height: 56px;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+#main-panel-holder .gye-counter input[id^="minus_"] { grid-column: 1; }
+#main-panel-holder .gye-counter input[id^="plus_"] {
+    grid-column: 4;
+    color: var(--yellow);
+}
+
+#main-panel-holder .gye-counter input.counter {
+    grid-row: 1;
+    grid-column: 2 / 4;
+    width: 100% !important;
+    min-width: 0;
+    padding: 0;
+    color: var(--text) !important;
+    -webkit-text-fill-color: var(--text);
+    background: transparent !important;
+    border: 0 !important;
+    font: 700 36px var(--font);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
     opacity: 1;
 }
 
-#main-panel-holder input[type="radio"],
-#main-panel-holder input[type="checkbox"] {
-    accent-color: var(--gye-yellow);
-    width: 18px;
-    height: 18px;
-    vertical-align: middle;
+/* Saltos de 5 y 10: segunda fila, mas discretos */
+#main-panel-holder .gye-counter input[id*="Inc"] {
+    grid-row: 2;
+    color: var(--muted);
+    background-color: transparent;
+    border-color: var(--line);
 }
 
-.field-image-src {
-    border-color: var(--gye-gold);
+#main-panel-holder .gye-counter input[id^="minusInc1_"] { grid-column: 1; }
+#main-panel-holder .gye-counter input[id^="minusInc2_"] { grid-column: 2; }
+#main-panel-holder .gye-counter input[id^="plusInc2_"]  { grid-column: 3; }
+#main-panel-holder .gye-counter input[id^="plusInc1_"]  { grid-column: 4; }
+
+/* ---------- Cronometros (no se usan en 2026) ---------- */
+
+#main-panel-holder input.timer,
+#main-panel-holder input.cycle {
+    color: var(--text) !important;
+    -webkit-text-fill-color: var(--text);
+    background: transparent !important;
+    font-size: 24px;
+    opacity: 1;
+}
+
+/* ---------- Imagen de cancha ---------- */
+
+#main-panel-holder .main-panel .gye-row-tools > td {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#main-panel-holder input.undoButton,
+#main-panel-holder input.flipButton {
+    margin: 0;
+    padding: 8px 14px;
+    color: var(--muted);
+    background-color: transparent;
+    font-size: 14px;
+}
+
+/* El tamano del canvas lo fija 8291-ui.js en sus atributos: no escalarlo con
+ * CSS, porque onFieldClick() usa offsetX/offsetY contra esos atributos. */
+#main-panel-holder canvas.field-image-src {
+    display: block;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 8px;
+    cursor: crosshair;
 }
 
 /* ---------- Panel QR ---------- */
 
-#qr-table {
-    color: var(--gye-black);
-    background-color: var(--gye-white);
-    border-color: var(--gye-gold);
+#main-panel-holder #qr-code > * { order: 5; }
+#main-panel-holder #qr-code > .team-brand { order: 0; }
+#main-panel-holder #qr-code > h1 { order: 1; }
+#main-panel-holder #qr-code > h2 { order: 2; }
+#main-panel-holder #qr-code > .gye-progress { order: 3; }
+#main-panel-holder #qr-code > #qr-info { order: 4; }
+#main-panel-holder #qr-code > #clearButton { order: 6; }
+#main-panel-holder #qr-code > #submitButton { order: 7; }
+#main-panel-holder #qr-code > .match-label { order: 8; }
+#main-panel-holder #qr-code > #gye-history { order: 9; }
+#main-panel-holder #qr-code > .gye-back { order: 10; margin-top: auto; }
+
+#main-panel-holder #qr-code > p:empty,
+#main-panel-holder #qr-code > br {
+    display: none;
 }
 
-#qr-info, #data {
-    color: var(--gye-black);
+#qr-info {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+#main-panel-holder #qr-table,
+#main-panel-holder #qr-table tbody,
+#main-panel-holder #qr-table tr,
+#main-panel-holder #qr-table td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+}
+
+#main-panel-holder #qr-table td:not(:nth-child(2)) {
+    display: none;
+}
+
+/* Tarjeta blanca: el QR necesita su zona blanca para escanearse */
+#main-panel-holder #qrcode {
+    width: 100%;
+    max-width: 344px;
+    margin: 0 auto;
+    padding: 12px;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+}
+
+#qrcode canvas,
+#qrcode img,
+.gye-modal-qr canvas,
+.gye-modal-qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+#main-panel-holder #data {
+    margin: 12px 0 0;
+    padding: 12px;
+    color: var(--muted);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+    text-align: left !important;
+    white-space: pre-wrap;
+    user-select: all;
+}
+
+#main-panel-holder #data:empty {
+    display: none;
+}
+
+#clearButton {
+    margin: 16px 0 8px;
+}
+
+#main-panel-holder button.clearForm,
+#main-panel-holder button.submitForm {
+    width: 100%;
+    min-height: 52px;
+    color: var(--bg);
+    background-color: var(--yellow);
+    border-color: var(--yellow);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#main-panel-holder #qr-code > table ~ .match-label {
+    margin-bottom: 24px;
 }
 
 /* ---------- Estado del evento (8291-event.js) ---------- */
 
-#event-status {
-    font-size: 12px;
-    letter-spacing: 0;
-    text-align: left;
-    margin-top: 4px;
+#event-status:not(:empty) {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
 }
 
-#event-status .event-status-loading { color: var(--gye-white); }
-#event-status .event-status-ok      { color: #5EE27A; }
-#event-status .event-status-warn    { color: var(--gye-yellow); }
-#event-status .event-status-error   { color: #FF6B6B; }
+#event-status .event-status-ok      { color: var(--ok); }
+#event-status .event-status-warn    { color: var(--gold); }
+#event-status .event-status-error   { color: var(--error); }
 
 /* ---------- Historial local (8291-storage.js) ---------- */
 
-/* El panel QR es blanco: texto negro y botones amarillos/dorados */
 #gye-history {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 12px 12px 32px;
-    color: var(--gye-black);
-    border-top: 3px solid var(--gye-gold);
-    font-family: var(--gye-font);
-    text-align: center;
+    margin: 0 0 16px;
+    padding: 16px 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: left;
 }
 
 #gye-history h3 {
-    margin: 0 0 10px;
-}
-
-#gye-history a {
-    color: var(--gye-black);
-    font-weight: 700;
-}
-
-/* Blancos tactiles mas grandes */
-#main-panel-holder #gye-history button {
-    padding: 10px;
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .gye-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
 }
 
-.gye-feedback {
-    min-height: 1.2em;
-    margin: 8px 0;
+#main-panel-holder #gye-history button {
+    padding: 8px;
     font-size: 14px;
+}
+
+#main-panel-holder #gye-history .gye-actions button:last-child,
+#main-panel-holder #gye-history .gye-record-actions button:last-child {
+    color: var(--error);
+    background-color: transparent;
+}
+
+.gye-feedback {
+    margin: 8px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.gye-feedback:empty {
+    margin: 4px 0;
 }
 
 .gye-records {
     margin: 0 0 12px;
     padding: 0;
     list-style: none;
-    text-align: left;
 }
 
 .gye-records li {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--gye-gold);
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
 }
 
 .gye-record-label {
@@ -319,224 +746,340 @@ input {
 
 .gye-record-actions {
     display: flex;
-    gap: 6px;
+    gap: 8px;
+    margin-left: auto;
 }
 
-/* Modal fuera de #main-panel-holder: necesita sus propios estilos de boton */
+#gye-history a {
+    display: inline-block;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Dialogo para volver a mostrar un QR guardado */
 .gye-modal {
     position: fixed;
     inset: 0;
     z-index: 100;
     display: flex;
     overflow: auto;
-    background-color: var(--gye-white);
-    color: var(--gye-black);
-    font-family: var(--gye-font);
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: var(--text);
     text-align: center;
 }
 
 .gye-modal-box {
+    width: 100%;
+    max-width: 376px;
     margin: auto;
-    padding: 12px;
+    padding: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
 }
 
 .gye-modal-title {
-    font-weight: 700;
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
-.gye-modal-qr canvas,
-.gye-modal-qr img {
-    max-width: 92vw;
-    max-height: 70vh;
-    height: auto;
+.gye-modal-qr {
+    max-width: 70vh;
+    margin: 0 auto;
+    padding: 12px;
+    background-color: #FFFFFF;
+    border-radius: var(--radius);
 }
 
 .gye-modal button {
-    margin-top: 12px;
-    padding: 12px 32px;
-    font: 700 16px var(--gye-font);
-    color: var(--gye-black);
-    background-color: var(--gye-yellow);
-    border: 2px solid var(--gye-gold);
-    border-radius: 6px;
+    width: 100%;
+    margin-top: 16px;
 }
 
 /* ---------- Lector de QR (scanner.html) ---------- */
 
-html, body.gye-scanner {
-    height: auto;
+.gye-scanner {
+    margin: 0 auto;
 }
 
-.gye-scanner {
-    color-scheme: dark;
-    font-family: var(--gye-font);
+.gye-scanner > .team-brand {
+    max-width: 528px;
+    margin: 0 16px;
+}
+
+@media (min-width: 560px) {
+    .gye-scanner > .team-brand {
+        margin: 0 auto;
+    }
 }
 
 .gye-scanner main {
-    max-width: 760px;
+    max-width: 560px;
     margin: 0 auto;
-    padding: 0 12px 40px;
+    padding: 0 16px calc(32px + env(safe-area-inset-bottom, 0px));
 }
 
 .gye-scanner h1 {
-    border-width: 2px;
-    font-size: 28px;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+    font: 700 28px/1.2 var(--font);
+    text-align: left;
 }
 
 .gye-scanner h2 {
-    font-size: 22px;
+    margin: 0 0 4px;
+    font: 700 18px/1.3 var(--font);
+    text-align: left;
+}
+
+.gye-scanner h3 {
+    margin: 12px 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .gye-scanner section {
-    margin-top: 16px;
+    margin-top: 12px;
     padding: 12px;
-    background-color: var(--gye-surface);
-    border-top: 3px solid var(--gye-gold);
-    text-align: center;
-}
-
-.gye-scanner a {
-    color: var(--gye-yellow);
-}
-
-.scan-nav,
-.scan-tabs,
-.scan-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 8px 0;
-}
-
-.scan-nav {
-    gap: 24px;
-}
-
-.gye-scanner button {
-    padding: 10px 14px;
-    font: 700 15px var(--gye-font);
-    color: var(--gye-black);
-    background-color: var(--gye-yellow);
-    border: 2px solid var(--gye-gold);
-    border-radius: 6px;
-    cursor: pointer;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
 }
 
 /* [hidden] pierde contra reglas con display propio */
 .gye-scanner [hidden] {
-    display: none;
+    display: none !important;
 }
 
-.scan-tabs button {
+.scan-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin: 4px 0 8px;
+    font-size: 14px;
+}
+
+.scan-nav a {
+    padding: 8px 0;
+}
+
+.scan-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.gye-scanner .scan-tabs button {
     flex: 1;
+    color: var(--bg);
+    background-color: var(--yellow);
+    border-color: var(--yellow);
 }
 
 .gye-scanner .scan-tabs button[aria-pressed="false"] {
-    color: var(--gye-yellow);
-    background-color: var(--gye-black);
+    color: var(--muted);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.scan-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.scan-buttons button {
+    flex: 1 1 40%;
+}
+
+.gye-scanner #camera-start,
+.gye-scanner #copy-sheets {
+    flex-basis: 100%;
+    min-height: 52px;
+    color: var(--bg);
+    background-color: var(--yellow);
+    border-color: var(--yellow);
+}
+
+.gye-scanner #clear-scans {
+    color: var(--error);
+    background-color: transparent;
+}
+
+#camera-box {
+    margin-bottom: 8px;
 }
 
 #camera {
+    display: block;
     width: 100%;
     max-height: 60vh;
     background-color: #000000;
+    border-radius: var(--radius);
+}
+
+.gye-scanner label {
+    font-size: 14px;
+    font-weight: 600;
 }
 
 #paste {
-    box-sizing: border-box;
+    display: block;
     width: 100%;
-    margin-top: 6px;
-    color: var(--gye-black);
-    background-color: var(--gye-white);
-    border: 2px solid var(--gye-gold);
+    margin: 8px 0;
+    padding: 10px 12px;
+    color: var(--text);
+    background-color: var(--field);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace;
+    resize: vertical;
+}
+
+#paste:focus {
+    border-color: var(--yellow);
 }
 
 .scan-message {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
     overflow-wrap: anywhere;
-    font-weight: 700;
 }
 
 .scan-message:empty {
     display: none;
 }
 
-.scan-ok    { color: #5EE27A; }
+.scan-ok    { color: var(--ok); }
 .scan-warn,
-.scan-warning { color: var(--gye-yellow); }
-.scan-error { color: #FF6B6B; }
+.scan-warning { color: var(--yellow); }
+.scan-error { color: var(--error); }
 
 .scan-banner {
-    margin-top: 8px;
-    padding: 8px;
-    border: 2px solid var(--gye-yellow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid var(--yellow);
+    border-radius: var(--radius);
     overflow-wrap: anywhere;
 }
 
+.scan-banner p {
+    width: 100%;
+    margin: 0;
+}
+
 .scan-banner button {
-    margin: 0 4px;
+    flex: 1;
 }
 
 .scan-check {
-    display: block;
-    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+}
+
+.scan-check input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--yellow);
+}
+
+#counts {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#coverage:not(:empty) {
+    margin-bottom: 12px;
 }
 
 .coverage-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: minmax(44px, auto) repeat(6, 1fr);
     align-items: center;
     gap: 4px;
     margin-bottom: 6px;
 }
 
 .coverage-match {
-    min-width: 52px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 .coverage-slot {
-    min-width: 40px;
-    padding: 4px;
-    font-size: 13px;
-    border: 1px solid var(--gye-gold);
-    border-radius: 4px;
+    padding: 4px 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .coverage-slot.done {
-    color: var(--gye-black);
-    background-color: var(--gye-yellow);
+    color: var(--bg);
+    background-color: var(--ok);
+    border-color: var(--ok);
+    font-weight: 700;
 }
 
 .coverage-slot.missing {
-    color: #FF6B6B;
-    border: 1px dashed #FF6B6B;
+    color: var(--muted);
 }
 
 .scan-scroll {
     overflow-x: auto;
+    margin-top: 8px;
 }
 
 #scan-table {
+    width: 100%;
+    border: 0;
     border-collapse: collapse;
-    border: none;
     font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
 }
 
 #scan-table th,
 #scan-table td {
-    padding: 6px 4px;
-    border-bottom: 1px solid var(--gye-surface-high);
+    padding: 6px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
 }
 
 #scan-table th {
-    color: var(--gye-gold);
+    color: var(--muted);
+    font-weight: 600;
+}
+
+#scan-table td .scan-warning {
+    max-width: 180px;
+    white-space: normal;
 }
 
 .gye-scanner #scan-table button {
-    padding: 4px 8px;
+    min-height: 36px;
+    padding: 4px 10px;
+    color: var(--error);
+    background-color: transparent;
     font-size: 12px;
 }
 
@@ -545,7 +1088,7 @@ html, body.gye-scanner {
     position: fixed;
     inset: 0;
     z-index: 200;
-    background-color: #5EE27A;
+    background-color: var(--ok);
     opacity: 0;
     pointer-events: none;
 }
@@ -557,4 +1100,11 @@ html, body.gye-scanner {
 @keyframes gye-flash {
     from { opacity: 0.55; }
     to   { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
 }
