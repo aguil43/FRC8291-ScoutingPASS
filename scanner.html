@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>8291 Lector de QR</title>
+		<meta name="theme-color" content="#0B0B0B">
+		<link rel="shortcut icon" href="favicon.ico">
+		<link rel="icon" sizes="16x16 32x32 64x64" href="favicon.ico">
+		<link rel="stylesheet" href="resources/css/scoutingPASS.css">
+		<link rel="stylesheet" href="resources/css/8291-theme.css">
+		<script src="resources/js/vendor/jsQR.js" defer></script>
+		<script src="resources/js/8291-export.js" defer></script>
+		<script src="resources/js/8291-scanner.js" defer></script>
+	</head>
+
+	<body class="gye-scanner">
+		<div class="team-brand"><span class="team-number">8291</span><span class="team-name">Golden Yellow Experience</span></div>
+		<main>
+			<h1>Lector de QR</h1>
+			<nav class="scan-nav"><a href="index.html">Scouting de partidos</a><a href="pit.html">Pit scouting</a></nav>
+
+			<div class="scan-tabs">
+				<button type="button" id="tab-match" data-mode="match" aria-pressed="true">Partidos</button>
+				<button type="button" id="tab-pit" data-mode="pit" aria-pressed="false">Pits</button>
+			</div>
+			<p id="config-status" class="scan-message" role="status"></p>
+
+			<section>
+				<div id="camera-box" hidden>
+					<video id="camera" playsinline muted></video>
+				</div>
+				<div class="scan-buttons">
+					<button type="button" id="camera-start">Iniciar cámara</button>
+					<button type="button" id="camera-stop" hidden>Detener cámara</button>
+				</div>
+				<p id="scan-status" class="scan-message" role="status"></p>
+				<div id="conflicts"></div>
+			</section>
+
+			<section>
+				<label for="paste">Pegar dato(s), uno por línea</label>
+				<textarea id="paste" rows="3" spellcheck="false" autocomplete="off"></textarea>
+				<div class="scan-buttons">
+					<button type="button" id="paste-add">Agregar</button>
+				</div>
+			</section>
+
+			<section>
+				<h2>Registros</h2>
+				<p id="counts"></p>
+				<div id="coverage"></div>
+				<div class="scan-buttons">
+					<button type="button" id="copy-sheets">Copiar para Sheets/Excel</button>
+					<button type="button" id="download-csv">Descargar CSV</button>
+					<button type="button" id="download-tsv">Descargar TSV</button>
+					<button type="button" id="clear-scans">Borrar todo</button>
+				</div>
+				<label class="scan-check"><input type="checkbox" id="include-header" checked> Incluir encabezados al copiar</label>
+				<p id="export-status" class="scan-message" role="status"></p>
+				<div class="scan-scroll">
+					<table id="scan-table">
+						<thead><tr><th>#</th><th>Evento</th><th>Partido</th><th>Robot</th><th>Equipo</th><th>Scouter</th><th>Hora</th><th></th></tr></thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</section>
+		</main>
+		<div id="flash" aria-hidden="true"></div>
+	</body>
+</html>

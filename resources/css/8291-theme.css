@@ -277,6 +277,11 @@ input {
     font-weight: 700;
 }
 
+/* Blancos tactiles mas grandes */
+#main-panel-holder #gye-history button {
+    padding: 10px;
+}
+
 .gye-actions {
     display: flex;
     flex-wrap: wrap;
@@ -355,4 +360,201 @@ input {
     background-color: var(--gye-yellow);
     border: 2px solid var(--gye-gold);
     border-radius: 6px;
+}
+
+/* ---------- Lector de QR (scanner.html) ---------- */
+
+html, body.gye-scanner {
+    height: auto;
+}
+
+.gye-scanner {
+    color-scheme: dark;
+    font-family: var(--gye-font);
+}
+
+.gye-scanner main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 12px 40px;
+}
+
+.gye-scanner h1 {
+    border-width: 2px;
+    font-size: 28px;
+}
+
+.gye-scanner h2 {
+    font-size: 22px;
+}
+
+.gye-scanner section {
+    margin-top: 16px;
+    padding: 12px;
+    background-color: var(--gye-surface);
+    border-top: 3px solid var(--gye-gold);
+    text-align: center;
+}
+
+.gye-scanner a {
+    color: var(--gye-yellow);
+}
+
+.scan-nav,
+.scan-tabs,
+.scan-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.scan-nav {
+    gap: 24px;
+}
+
+.gye-scanner button {
+    padding: 10px 14px;
+    font: 700 15px var(--gye-font);
+    color: var(--gye-black);
+    background-color: var(--gye-yellow);
+    border: 2px solid var(--gye-gold);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* [hidden] pierde contra reglas con display propio */
+.gye-scanner [hidden] {
+    display: none;
+}
+
+.scan-tabs button {
+    flex: 1;
+}
+
+.gye-scanner .scan-tabs button[aria-pressed="false"] {
+    color: var(--gye-yellow);
+    background-color: var(--gye-black);
+}
+
+#camera {
+    width: 100%;
+    max-height: 60vh;
+    background-color: #000000;
+}
+
+#paste {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 6px;
+    color: var(--gye-black);
+    background-color: var(--gye-white);
+    border: 2px solid var(--gye-gold);
+}
+
+.scan-message {
+    overflow-wrap: anywhere;
+    font-weight: 700;
+}
+
+.scan-message:empty {
+    display: none;
+}
+
+.scan-ok    { color: #5EE27A; }
+.scan-warn,
+.scan-warning { color: var(--gye-yellow); }
+.scan-error { color: #FF6B6B; }
+
+.scan-banner {
+    margin-top: 8px;
+    padding: 8px;
+    border: 2px solid var(--gye-yellow);
+    overflow-wrap: anywhere;
+}
+
+.scan-banner button {
+    margin: 0 4px;
+}
+
+.scan-check {
+    display: block;
+    margin: 8px 0;
+}
+
+.coverage-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.coverage-match {
+    min-width: 52px;
+    font-weight: 800;
+}
+
+.coverage-slot {
+    min-width: 40px;
+    padding: 4px;
+    font-size: 13px;
+    border: 1px solid var(--gye-gold);
+    border-radius: 4px;
+}
+
+.coverage-slot.done {
+    color: var(--gye-black);
+    background-color: var(--gye-yellow);
+}
+
+.coverage-slot.missing {
+    color: #FF6B6B;
+    border: 1px dashed #FF6B6B;
+}
+
+.scan-scroll {
+    overflow-x: auto;
+}
+
+#scan-table {
+    border-collapse: collapse;
+    border: none;
+    font-size: 13px;
+}
+
+#scan-table th,
+#scan-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--gye-surface-high);
+}
+
+#scan-table th {
+    color: var(--gye-gold);
+}
+
+.gye-scanner #scan-table button {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* Destello verde al leer un codigo */
+#flash {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background-color: #5EE27A;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#flash.on {
+    animation: gye-flash 0.4s ease-out;
+}
+
+@keyframes gye-flash {
+    from { opacity: 0.55; }
+    to   { opacity: 0; }
 }

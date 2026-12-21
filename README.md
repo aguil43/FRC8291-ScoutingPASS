@@ -25,6 +25,13 @@ python3 -m http.server            # abre http://localhost:8000
 
 El código del evento (año + código de The Blue Alliance, ej. `2026mxmo`) se escribe a mano en el campo **Event** al capturar; el dispositivo lo recuerda y al cambiarlo se vuelven a cargar equipos y partidos.
 
+### Juntar los datos
+
+- **Historial en cada dispositivo:** al generar el QR, la captura se guarda en el navegador. Desde el panel del QR se puede volver a mostrar, exportar a CSV o copiar para Sheets.
+- **Lector de QR (`scanner.html`):** el líder de scouting escanea los QR de todos los scouts (o pega el texto), revisa qué robots faltan por partido y exporta a Excel/Sheets. La cámara requiere **https o localhost** (en GitHub Pages funciona; abriendo la IP de la computadora por http, no).
+- **Cada temporada:** actualiza `SCANNER_CONFIGS` al inicio de `resources/js/8291-scanner.js` con las mismas configuraciones que cargan `index.html` y `pit.html`.
+- **Crédito:** la lectura de QR usa [jsQR 1.4.0](https://github.com/cozmo/jsQR) (Apache-2.0, ver `resources/js/vendor/jsQR.LICENSE`).
+
 ---
 
 <div id="top"></div>
