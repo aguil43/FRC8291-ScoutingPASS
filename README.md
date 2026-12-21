@@ -2,6 +2,8 @@
 
 Este repositorio es el fork del equipo FRC 8291 **Golden Yellow Experience**, basado en [ScoutingPASS](https://github.com/PWNAGERobotics/ScoutingPASS) del equipo FRC 2451 **PWNAGE**. Se distribuye bajo la licencia [GPL-3.0](LICENSE).
 
+Guía para scouts: [docs/Guia_de_Usuario.md](docs/Guia_de_Usuario.md)
+
 ### Llave de The Blue Alliance
 
 La llave no se guarda en el repositorio. `tools/generate_env.py` la copia a `resources/js/env.js` (ignorado por git).
