@@ -127,8 +127,8 @@ No pide confirmación, así que úsalo solo cuando ya escanearon tu QR.
 
 **Mapas del campo.** Toca el lugar y aparece un punto rojo.
 
-- **Undo** quita el último punto.
-- **Flip Image** gira el mapa 180° para que coincida con tu vista. El número de casilla que se guarda no cambia: tocas el mismo lugar del campo y obtienes el mismo código. El giro se queda así hasta que lo vuelvas a tocar.
+- **Deshacer** (Undo) quita el último punto.
+- **Girar imagen** (Flip Image) gira el mapa 180° para que coincida con tu vista. El número de casilla que se guarda no cambia: tocas el mismo lugar del campo y obtienes el mismo código. El giro se queda así hasta que lo vuelvas a tocar.
 - En el mapa sin girar, **la pared de tu alianza está a la izquierda** y la Neutral Zone (las pelotas amarillas) a la derecha.
 - Solo responden algunas casillas. Si tocas otra, no pasa nada.
 
@@ -301,7 +301,7 @@ Lo que anotas aquí es **lo que el equipo dice** que hace su robot. Los partidos
 
 En pit no hay campo de iniciales. Si quieres saber quién entrevistó, anótalo al final de **Comments**.
 
-Después de escanear, **Nuevo partido** (Clear Form) limpia el formulario para el siguiente equipo (Width y Weight quedan vacíos).
+Después de escanear, **Nuevo equipo** (Clear Form) limpia el formulario para el siguiente equipo (Width y Weight quedan vacíos).
 
 ### Consejos para entrevistar
 
@@ -432,7 +432,7 @@ Se exporta **solo la pestaña activa**: haz Partidos y Pits por separado.
 | Capturé el partido o robot equivocado | Regresa con **Anterior** (Prev), corrígelo, genera el QR y borra la captura sobrante del historial |
 | Cambió de pantalla sin querer | Fue un deslizamiento lateral. Regresa; tus datos siguen ahí |
 | Toco el mapa y no marca | Esa casilla no está permitida (ver la tabla de la sección 4) |
-| Puse un punto de más | **Undo** |
+| Puse un punto de más | **Deshacer** |
 | Toqué **Nuevo partido** antes de que escanearan | Llena los datos obligatorios del partido siguiente, avanza hasta la pantalla del QR y toca **Ver historial** → **Ver QR** en la captura anterior |
 | Se cerró o recargó la página | Lo que estaba en el formulario se pierde, pero en el historial queda la captura hasta tu último cambio de pantalla. Vuelve a escribir tus iniciales y revisa partido y evento |
 | La cámara no abre | Debe ser la dirección `https://`. Permite la cámara en los ajustes del navegador y cierra otras apps que la usen. Si no, pega el texto |
