@@ -36,8 +36,10 @@ Es una página web para anotar lo que hace cada robot en los partidos y en los p
 
 - [ ] Abre la página que te toca **con internet**.
 - [ ] Agrégala a tu pantalla de inicio (ver abajo).
-- [ ] Ábrela desde ese acceso y escribe el **código del evento** (solo scouting de partidos).
+- [ ] Ábrela desde ese acceso **todavía con internet** y espera unos segundos. La primera vez aparece `Listo para usar sin internet ✓`.
+- [ ] Antes de quedarte sin internet, escribe el **código del evento** (solo scouting de partidos): así se guardan sus equipos y partidos.
 - [ ] Revisa que debajo del campo diga `✓ N equipos · M partidos`.
+- [ ] Prueba: activa el modo avión, cierra la app y vuelve a abrirla. Debe abrir y decir `Sin conexión`.
 - [ ] Carga tu batería al 100 % y lleva cargador o batería externa.
 - [ ] Sube el brillo de la pantalla (ayuda a que el QR se lea).
 
@@ -52,9 +54,20 @@ Es una página web para anotar lo que hace cada robot en los partidos y en los p
 
 ### Internet: qué funciona sin conexión
 
-- Carga la página con internet **y déjala abierta**. Ya cargada, puedes capturar, cambiar de pantalla y generar QR sin internet.
-- **No la recargues ni la cierres si no hay internet**: puede que no vuelva a abrir.
-- El llenado automático del número de equipo necesita que los datos del evento se hayan cargado. Esos datos **se pierden al recargar la página** y hay que volver a descargarlos con internet. Sin ellos, escribes el número a mano.
+Abre la app **una vez con internet**. Después funciona sin conexión, aunque la cierres o la recargues: scouting de partidos, pits, lector de QR, historial y generación de QR.
+
+- Arriba a la derecha aparece `Sin conexión` cuando el teléfono no tiene red.
+- El llenado automático del número de equipo usa los datos del evento. Cada vez que se descargan quedan guardados en el dispositivo; sin internet se usa esa copia y el mensaje dice de cuándo es.
+- El calendario cambia durante el evento. Cuando tengas internet, recarga la página (entre partidos) para descargar lo nuevo.
+- En un dispositivo que nunca abrió la app, o si se borraron los datos del navegador, sí se necesita internet.
+- **iPhone / iPad:** Safari puede borrar los datos de un sitio que no se usa en varios días, a menos que esté agregado a la pantalla de inicio. Agrégalo y, de todos modos, **exporta tu historial** como respaldo.
+
+### Actualizaciones de la app
+
+Cuando hay una versión nueva aparece arriba `Hay una versión nueva de la app.` con el botón **Actualizar**. La página nunca se recarga sola.
+
+- Toca **Actualizar** **entre partidos**: la página se recarga y se pierde lo que esté en el formulario (el historial se conserva).
+- Si estás capturando, ignóralo o ciérralo con **✕**.
 
 ### Código del evento
 
@@ -75,9 +88,10 @@ Lo escribes una vez en el campo **Event** y el dispositivo lo recuerda. La app q
 |---|---|---|
 | `Cargando datos de …` | Está descargando equipos y partidos | Espera unos segundos |
 | `✓ N equipos · M partidos` | Todo bien | Nada. Si dice `0 partidos`, probablemente aún no publican el calendario: vuelve a intentar más tarde |
+| `✓ N equipos · M partidos · guardados el 21/12 14:32 (sin conexión)` | No se pudo descargar; se usa la copia guardada en esa fecha | Captura normal y revisa el **Team #** contra el robot. Con internet, recarga para actualizar |
 | `Formato esperado: año + código, ej. 2026mxmo` | El código no tiene la forma correcta | Revísalo (puede aparecer junto con otro mensaje) |
 | `Evento no encontrado en The Blue Alliance` | Ese código no existe | Búscalo otra vez en The Blue Alliance |
-| `Sin conexión: escribe el número de equipo a mano` | No hay internet | Captura normal y escribe el **Team #** |
+| `Sin conexión y sin datos guardados de este evento: escribe el número de equipo a mano.` | No hay internet y este dispositivo nunca descargó ese evento | Captura normal y escribe el **Team #** |
 | `API key inválida` | Falla de configuración de la página | Avisa al líder; escribe el **Team #** a mano |
 | `Sin API key: los equipos no se llenan automáticamente` | La página se publicó sin llave | Avisa al líder; escribe el **Team #** a mano |
 | `Error de The Blue Alliance (número)` | The Blue Alliance respondió con un error | Intenta más tarde; mientras, a mano |
@@ -173,7 +187,7 @@ Revisa el número: **Nuevo partido** lo sube en 1, pero al cambiar de nivel no s
 - `⚠ El equipo … no está en este evento. Revisa el número.`: probablemente escribiste mal el número.
 - Si escribes el número a mano, el mensaje se actualiza al salir del campo.
 - Si no se encuentra el partido, el **Team #** no cambia: revisa que no sea el de un partido anterior.
-- Los partidos de eliminatorias se publican cuando ya se formaron las alianzas. Si no se llenan solos y tienes internet, vuelve a descargar el evento (borra el código, toca fuera del campo y escríbelo de nuevo); si no, escribe el número a mano.
+- Los partidos de eliminatorias se publican cuando ya se formaron las alianzas. Si no se llenan solos y tienes internet, recarga la app entre partidos para descargar el calendario nuevo; si no, escribe el número a mano.
 
 ### 4.2 Auton
 
@@ -375,7 +389,7 @@ Página: [scanner.html](https://aguil43.github.io/FRC8291-ScoutingPASS/scanner.h
 
 ### Preparación
 
-- [ ] Ábrela **con internet** y no la recargues sin conexión.
+- [ ] Ábrela **con internet** al menos una vez y agrégala a la pantalla de inicio; después funciona sin conexión.
 - [ ] Verifica que no aparezca `No se pudo cargar la configuración`.
 - [ ] Usa siempre el mismo dispositivo y navegador: ahí se guardan los datos.
 - [ ] No uses ventana privada.
@@ -438,8 +452,10 @@ Se exporta **solo la pestaña activa**: haz Partidos y Pits por separado.
 | Problema | Solución |
 |---|---|
 | Sale `Enter all required values` y no avanza | Falta un dato obligatorio; el aviso dice cuál. Lo más común: **robot** (se borra en cada partido) o **posición de salida** |
-| No aparece el número de equipo | Revisa el mensaje bajo **Event**, el nivel y el número de partido; y que haya un robot elegido. En eliminatorias, vuelve a descargar el evento. Si no carga, escríbelo |
-| No tengo internet | Sigue capturando con la página abierta y escribe el **Team #**. No la recargues |
+| No aparece el número de equipo | Revisa el mensaje bajo **Event**, el nivel y el número de partido; y que haya un robot elegido. En eliminatorias, recarga la app con internet entre partidos para bajar el calendario nuevo. Si no carga, escríbelo |
+| No tengo internet | Sigue capturando. Si ya habías descargado el evento, el **Team #** se sigue llenando; si no, escríbelo |
+| La app no abre sin internet | Ese navegador o ícono nunca la abrió con internet, o se borraron sus datos. Conéctate y ábrela una vez |
+| No aparece el aviso de versión nueva | Conéctate a internet y vuelve a abrir la app |
 | Capturé el partido o robot equivocado | Regresa con **Anterior** (Prev), corrígelo, genera el QR y borra la captura sobrante del historial |
 | Cambió de pantalla sin querer | Fue un deslizamiento lateral. Regresa; tus datos siguen ahí |
 | Toco el mapa y no marca | Esa casilla no está permitida (ver la tabla de la sección 4) |

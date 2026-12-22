@@ -1,4 +1,5 @@
 .env
 resources/js/env.js
+precache.js
 __pycache__/
 .claude/worktrees/

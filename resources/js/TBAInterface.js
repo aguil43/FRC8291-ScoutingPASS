@@ -9,10 +9,31 @@ if (!authKey) {
 // Last event requested per endpoint, so a late response can't overwrite a newer event
 var latestEventRequest = {};
 
+// Last good answer of each request, to work without internet
+function saveEventCopy(key, data) {
+	try {
+		localStorage.setItem(key, JSON.stringify({savedAt: new Date().toISOString(), data: data}));
+	} catch (err) {
+		console.warn("Could not save the event data: " + err.message);
+	}
+}
+
+function readEventCopy(key) {
+	try {
+		var copy = JSON.parse(localStorage.getItem(key));
+		return copy && Array.isArray(copy.data) ? copy : null;
+	} catch (err) {
+		console.warn("Could not read the saved event data: " + err.message);
+		return null;
+	}
+}
+
 /**
  * Request event data from TBA. The result passed to the callback is
  * {ok: true, count} or {ok: false, reason, status}, where reason is one of
  * 'noevent', 'nokey', 'notfound', 'auth', 'network' or 'http'.
+ * If TBA can't be reached and the event was downloaded before, the saved copy
+ * is used and the result also has {cached: true, savedAt}.
  */
 function requestEventData(eventCode, path, store, callback) {
 	function done(result) {
@@ -29,10 +50,34 @@ function requestEventData(eventCode, path, store, callback) {
 		done({ok: false, reason: "nokey"});
 		return;
 	}
+	var cacheKey = "gye.tba." + eventCode + path;
+
+	// A late response must not replace the data of a newer event
+	function deliver(data) {
+		if (latestEventRequest[path] == eventCode) {
+			store(data);
+		}
+	}
+
+	function fail(reason, status) {
+		var saved = null;
+		if (reason != "auth" && reason != "notfound") {
+			saved = readEventCopy(cacheKey);
+		}
+		if (saved) {
+			deliver(saved.data);
+			done({ok: true, count: saved.data.length, cached: true, savedAt: saved.savedAt});
+		} else {
+			done({ok: false, reason: reason, status: status});
+		}
+	}
+
 	var xmlhttp = new XMLHttpRequest();
 	var url = "https://www.thebluealliance.com/api/v3/event/" + eventCode + path;
 	xmlhttp.open("GET", url, true);
 	xmlhttp.setRequestHeader("X-TBA-Auth-Key", authKey);
+	// A weak venue network must not leave the request hanging (status 0)
+	xmlhttp.timeout = 10000;
 	xmlhttp.onreadystatechange = function() {
 		if (this.readyState != 4) {
 			return;
@@ -43,16 +88,15 @@ function requestEventData(eventCode, path, store, callback) {
 			try {
 				data = JSON.parse(this.responseText);
 			} catch (err) {
-				done({ok: false, reason: "http", status: status});
+				fail("http", status);
 				return;
 			}
-			if (latestEventRequest[path] == eventCode) {
-				store(data);
-			}
+			saveEventCopy(cacheKey, data);
+			deliver(data);
 			done({ok: true, count: data.length});
 		} else {
 			var reasons = {0: "network", 401: "auth", 404: "notfound"};
-			done({ok: false, reason: reasons[status] || "http", status: status});
+			fail(reasons[status] || "http", status);
 		}
 	};
 	// Send request

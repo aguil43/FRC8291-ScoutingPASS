@@ -13,6 +13,7 @@ La llave no se guarda en el repositorio. `tools/generate_env.py` la copia a `res
 ```bash
 cp .env.example .env              # y escribe tu llave en TBA_AUTH_KEY=
 python3 tools/generate_env.py
+python3 tools/generate_precache.py   # opcional: modo sin conexión; siempre después de generate_env.py
 python3 -m http.server            # abre http://localhost:8000
 ```
 
@@ -26,6 +27,13 @@ python3 -m http.server            # abre http://localhost:8000
 ### Evento
 
 El código del evento (año + código de The Blue Alliance, ej. `2026mxmo`) se escribe a mano en el campo **Event** al capturar; el dispositivo lo recuerda y al cambiarlo se vuelven a cargar equipos y partidos.
+
+### Modo sin conexión
+
+La app es instalable (PWA): `sw.js` guarda en el dispositivo la lista de `precache.js`, que genera `tools/generate_precache.py` (ignorado por git; el workflow lo crea en cada despliegue). Incluye las páginas, `resources/` y los `.js` e imágenes de las carpetas de temporada que cargan `index.html` y `pit.html`.
+
+- **En local:** ejecuta `generate_env.py` y después `generate_precache.py`; vuelve a ejecutarlo tras cambiar archivos, o la app seguirá mostrando la copia guardada. Sin `precache.js` solo se guarda lo que se visita y un cambio puede verse hasta la segunda recarga.
+- **Actualizaciones:** la versión nueva se descarga en segundo plano y se aplica cuando el usuario toca **Actualizar**.
 
 ### Juntar los datos
 
