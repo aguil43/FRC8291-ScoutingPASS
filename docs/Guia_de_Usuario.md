@@ -151,18 +151,29 @@ La cuadrícula tiene 7 columnas y 10 filas, numeradas del 1 al 70 de izquierda a
 | **Scouter Initials** (obligatorio) | Quién capturó | Tus iniciales, máximo 5 caracteres | `MGL`. Usa siempre las mismas | `s` |
 | **Event** (obligatorio) | Código del evento | Escríbelo a mano (ver sección 2) | `2026mxmo` | `e` |
 | **Match Level** (obligatorio) | Tipo de partido | `Quals` (`qm`), `Semifinals` (`sf`) o `Finals` (`f`) | Viene en Quals | `l` |
-| **Match #** (obligatorio) | Número de partido | Del 1 al 150 | `12`. Revísalo: sube solo con **Nuevo partido** | `m` |
+| **Match #** (obligatorio) | Número de partido | Del 1 al 150. En eliminatorias, ver abajo | `12`. Revísalo: sube solo con **Nuevo partido** | `m` |
 | **Robot** (obligatorio) | Posición del robot que observas | `Red-1`, `Red-2`, `Red-3`, `Blue-1`, `Blue-2`, `Blue-3` | El líder te asigna la tuya | `r` (`r1`…`b3`) |
-| **Team #** | Número del equipo observado | Se llena solo en Quals si el calendario cargó; si no, escríbelo (1 a 99999) | **No es obligatorio para la app, pero sí para nosotros** | `t` |
+| **Team #** | Número del equipo observado | Se llena solo si el calendario cargó; si no, escríbelo (1 a 99999) | **No es obligatorio para la app, pero sí para nosotros** | `t` |
 | **Auto Start Location** (obligatorio) | Dónde arranca el robot | Toca su posición sobre la línea de salida | Arriba 4, abajo 67 (mapa sin girar) | `as` |
+
+**Match # en eliminatorias:**
+
+| Match Level | Qué escribir en **Match #** |
+|---|---|
+| **Semifinals** | El número del partido de playoffs que muestran la pantalla de la cancha y The Blue Alliance (1 a 13) |
+| **Finals** | `1`, `2` o `3` (primer, segundo o tercer juego de la final) |
+
+Revisa el número: **Nuevo partido** lo sube en 1, pero al cambiar de nivel no se reinicia.
 
 **Sobre el Team # automático:**
 
-- Elige en este orden: nivel, número de partido y robot. Si cambias el nivel después, vuelve a tocar el robot.
-- Si aparece `You are scouting …` es el nombre del equipo que se llenó. Compáralo con el robot en la cancha.
-- Si dice `That team isn't playing this match…`, verifica el número.
-- En **Semifinals y Finals no se llena solo**: escribe el número a mano.
-- Si escribes el número a mano, el nombre de abajo no se actualiza. No te guíes por un nombre anterior.
+- Se llena solo cuando ya elegiste nivel, número de partido y robot, en cualquier orden. Si cambias alguno, se actualiza.
+- Debajo aparece `Observando a nombre (número)`. Compáralo con el robot en la cancha.
+- `⚠ … no juega en este partido. Revisa partido y robot.`: el equipo está en el evento, pero no en ese partido.
+- `⚠ El equipo … no está en este evento. Revisa el número.`: probablemente escribiste mal el número.
+- Si escribes el número a mano, el mensaje se actualiza al salir del campo.
+- Si no se encuentra el partido, el **Team #** no cambia: revisa que no sea el de un partido anterior.
+- Los partidos de eliminatorias se publican cuando ya se formaron las alianzas. Si no se llenan solos y tienes internet, vuelve a descargar el evento (borra el código, toca fuera del campo y escríbelo de nuevo); si no, escribe el número a mano.
 
 ### 4.2 Auton
 
@@ -317,7 +328,7 @@ Después de escanear, **Nuevo equipo** (Clear Form) limpia el formulario para el
 
 ### Mostrar el QR
 
-Aparece solo al llegar a la última pantalla. Arriba dice el evento, partido, robot y equipo (en pits, el equipo): **revísalo antes de mostrarlo**.
+Aparece solo al llegar a la última pantalla. Arriba dice el evento, partido, robot y equipo, por ejemplo `2026mxmo · qm12 · Rojo 1 · Equipo 8291` (en pits, `Pit scouting · Equipo 8291`): **revísalo antes de mostrarlo**.
 
 - Brillo al máximo, pantalla limpia y sin reflejos.
 - Mantén el teléfono quieto frente a la cámara del líder.
@@ -427,7 +438,7 @@ Se exporta **solo la pestaña activa**: haz Partidos y Pits por separado.
 | Problema | Solución |
 |---|---|
 | Sale `Enter all required values` y no avanza | Falta un dato obligatorio; el aviso dice cuál. Lo más común: **robot** (se borra en cada partido) o **posición de salida** |
-| No aparece el número de equipo | Revisa el mensaje bajo **Event**, el nivel y el número de partido; vuelve a tocar el robot. En Semifinals y Finals es a mano. Si no carga, escríbelo |
+| No aparece el número de equipo | Revisa el mensaje bajo **Event**, el nivel y el número de partido; y que haya un robot elegido. En eliminatorias, vuelve a descargar el evento. Si no carga, escríbelo |
 | No tengo internet | Sigue capturando con la página abierta y escribe el **Team #**. No la recargues |
 | Capturé el partido o robot equivocado | Regresa con **Anterior** (Prev), corrígelo, genera el QR y borra la captura sobrante del historial |
 | Cambió de pantalla sin querer | Fue un deslizamiento lateral. Regresa; tus datos siguen ahí |
@@ -484,5 +495,4 @@ Se exporta **solo la pestaña activa**: haz Partidos y Pits por separado.
 > - Las unidades de Width y Weight (sección 5).
 > - En **Shooting Locations**: un punto por cada tanda de disparos (propuesta) o uno por cada lugar distinto.
 > - En los contadores de pases: se anotan pelotas estimadas (propuesta), no número de viajes.
-> - Qué número escribir en **Match #** en Semifinals y Finals. Se propone el número de partido que aparece en la pantalla del evento, igual para los 6 scouts.
 > - Qué hacer si el robot no se presenta, ya que la posición de salida es obligatoria. Se propone marcarla en la casilla donde debía estar, marcar **Died/Immobilized** y escribir `No se presentó` en comentarios.
