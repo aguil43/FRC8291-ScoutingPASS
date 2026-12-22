@@ -6,7 +6,7 @@
   var EVENT_FORMAT = /^\d{4}[a-z0-9]+$/;
   var ERRORS = {
     notfound: ["error", "Evento no encontrado en The Blue Alliance"],
-    network: ["warn", "Sin conexión: escribe el número de equipo a mano"],
+    network: ["warn", "Sin conexión y sin datos guardados de este evento: escribe el número de equipo a mano."],
     auth: ["error", "API key inválida"],
     nokey: ["warn", "Sin API key: los equipos no se llenan automáticamente"]
   };
@@ -51,6 +51,14 @@
     status.appendChild(line);
   }
 
+  // "21/12 14:32"
+  function shortDate(iso) {
+    var date = new Date(iso);
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    return two(date.getDate()) + "/" + two(date.getMonth() + 1) + " " +
+      two(date.getHours()) + ":" + two(date.getMinutes());
+  }
+
   function autoFillTeam() {
     try {
       updateMatchStart({ target: document.getElementById("input_m") });
@@ -69,8 +77,15 @@
       if (id !== requestId || !teamsResult || !scheduleResult) return;
 
       if (teamsResult.ok && scheduleResult.ok) {
-        showStatus(status, code, "ok",
-          "✓ " + teamsResult.count + " equipos · " + scheduleResult.count + " partidos");
+        var state = "ok";
+        var text = "✓ " + teamsResult.count + " equipos · " + scheduleResult.count + " partidos";
+        // Si alguna respuesta es la copia guardada, mostrar la fecha mas vieja
+        var saved = [teamsResult.savedAt, scheduleResult.savedAt].filter(Boolean).sort()[0];
+        if (saved) {
+          state = "warn";
+          text += " · guardados el " + shortDate(saved) + " (sin conexión)";
+        }
+        showStatus(status, code, state, text);
         autoFillTeam();
       } else {
         var failed = teamsResult.ok ? scheduleResult : teamsResult;

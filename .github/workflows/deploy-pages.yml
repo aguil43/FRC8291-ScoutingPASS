@@ -29,6 +29,8 @@ jobs:
         run: python tools/generate_env.py --require
         env:
           TBA_AUTH_KEY: ${{ secrets.TBA_AUTH_KEY }}
+      - name: Generate precache.js (offline mode)
+        run: python tools/generate_precache.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
